@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>free movie</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles2.css">
+    <style>
+        body {
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5USSWAuRkBfHcRo0Adu6kQW4kpjQC8RrWR-I6-vFiWOSTTDt5-AeFGB9b&s=10");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <ul class="nav">
+            <li class="navli"><img src="img/smile.png" alt="netflix fake" class="navimg"></li>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+            <div class="nav-menu">
+                <li class="navli"><a href="#" class="navbtn">Trang chủ</a></li>
+                <li class="navli"><a href="form.html" class="navbtn">Đánh giá</a></li>
+                <li class="navli"><a href="aboutme.html" class="navbtn">About me</a></li>
+                <li class="navli nav-search-container"></li>
+                    <input type="text" placeholder="Tìm kiếm..." class="nav-search-input">
+                    <button type="button" class="nav-sezarch-btn">
+                        <img src="img/search.png" class="searchimg" alt="search">
+                    </button>
+                </li>
+                <li class="navli">
+                    <button type="button" class="logout-btn" onclick="alert('Bạn đã đăng xuất!')">Đăng xuất</button>
+                </li>
+            </div>
+        </ul>
+    </div>
+
+    <h3>Các phim nổi bật</h3>
+
+    <div class="gallery">
+        <input type="radio" name="gallery-radio" id="slide1" checked>
+        <input type="radio" name="gallery-radio" id="slide2">
+        <input type="radio" name="gallery-radio" id="slide3">
+        <input type="radio" name="gallery-radio" id="slide4">
+
+        <div class="gallery-track">
+            <div class="slide">
+                <img src="img/1_Cover-c79c9120-84e5-11f1-908e-4d7d88dba940.webp" alt="Avengers Doomsday">
+            </div>
+            <div class="slide">
+                <img src="img/Horizontal-Spider-Man-e54dc360-22c0-11f1-8a01-2f0d4e0eb1bd.jpg" alt="Spider-Man">
+            </div>
+            <div class="slide">
+                <img src="" alt="Oppenheimer">
+            </div>
+            <div class="slide">
+                <img src="img/dune2.jpg" alt="Dune Part Two">
+            </div>
+        </div>
+
+        <div class="arrow-controls">
+            <div class="control-group c1">
+                <label for="slide4" class="nav-arrow prev-slide"><</label>
+                <label for="slide2" class="nav-arrow next-slide">></label>
+            </div>
+            <div class="control-group c2">
+                <label for="slide1" class="nav-arrow prev-slide"><</label>
+                <label for="slide3" class="nav-arrow next-slide">></label>
+            </div>
+            <div class="control-group c3">
+                <label for="slide2" class="nav-arrow prev-slide"><</label>
+                <label for="slide4" class="nav-arrow next-slide">></label>
+            </div>
+            <div class="control-group c4">
+                <label for="slide3" class="nav-arrow prev-slide"><</label>
+                <label for="slide1" class="nav-arrow next-slide">></label>
+            </div>
+        </div>
+
+        <div class="dots-wrapper">
+            <label for="slide1" class="indicator-dot dot1"></label>
+            <label for="slide2" class="indicator-dot dot2"></label>
+            <label for="slide3" class="indicator-dot dot3"></label>
+            <label for="slide4" class="indicator-dot dot4"></label>
+        </div>
+    </div>
+
+    <div class="movie-categories">
+        <section class="category-section">
+            <h3 class="category-title">Phim Bom Tấn</h3>
+            <div class="slider-container">
+                <a href="#bt1" class="row-arrow row-prev"><</a>
+                <div class="movie-row">
+                    <a href="#" id="bt1" class="movie-card"><img src="img/avengerendgame.jpg" alt="Avengers Endgame"><p>Avengers: Endgame</p></a>
+                    <a href="#" class="movie-card"><img src="img/avatar2.jpg" alt="Avatar 2"><p>Avatar: The Way of Water</p></a>
+                    <a href="#" class="movie-card"><img src="img/oppenheimer.jpg" alt="Oppenheimer"><p>Oppenheimer</p></a>
+                    <a href="#" class="movie-card"><img src="img/dune 2.jpg" alt="Dune 2"><p>Dune: Part Two</p></a>
+                    <a href="#" class="movie-card"><img src="img/titanic.jpg" alt="Titanic"><p>Titanic</p></a>
+                    <a href="#" class="movie-card"><img src="img/interstellar.jpg" alt="Interstellar"><p>Interstellar</p></a>
+                    <a href="#" class="movie-card"><img src="img/jurassic.jpg" alt="Jurassic World"><p>Jurassic World</p></a>
+                    <a href="#" id="bt8" class="movie-card"><img src="img/thematrix" alt="The Matrix"><p>The Matrix</p></a>
+                </div>
+                <a href="#bt8" class="row-arrow row-next">></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h3 class="category-title">Phim Hành Động</h3>
+            <div class="slider-container">
+                <a href="#hd1" class="row-arrow row-prev"><</a>
+                <div class="movie-row">
+                    <a href="#" id="hd1" class="movie-card"><img src="img/johnwick.jpg" alt="John Wick 4"><p>John Wick: Chapter 4</p></a>
+                    <a href="#" class="movie-card"><img src="img/mad max" alt="Mad Max"><p>Mad Max: Fury Road</p></a>
+                    <a href="#" class="movie-card"><img src="img/topgun.jpg" alt="Top Gun Maverick"><p>Top Gun: Maverick</p></a>
+                    <a href="#" class="movie-card"><img src="img/mi7.jpg" alt="Mission Impossible 7"><p>Mission: Impossible 7</p></a>
+                    <a href="#" class="movie-card"><img src="img/batman.jpg" alt="The Dark Knight"><p>The Dark Knight</p></a>
+                    <a href="#" class="movie-card"><img src="img/fastx.jpg" alt="Fast X"><p>Fast X</p></a>
+                    <a href="#" class="movie-card"><img src="img/gladiator.png" alt="Gladiator"><p>Gladiator</p></a>
+                    <a href="#" id="hd8" class="movie-card"><img src="img/diehard.jpg" alt="Die Hard"><p>Die Hard</p></a>
+                </div>
+                <a href="#hd8" class="row-arrow row-next">></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h3 class="category-title">Phim Tình Cảm</h3>
+            <div class="slider-container">
+                <a href="#tc1" class="row-arrow row-prev"><</a>
+                <div class="movie-row">
+                    <a href="#" id="tc1" class="movie-card"><img src="img/lalaland.webp" alt="La La Land"><p>La La Land</p></a>
+                    <a href="#" class="movie-card"><img src="img/thenotebook.jpg" alt="The Notebook"><p>The Notebook</p></a>
+                    <a href="#" class="movie-card"><img src="img/abouttime.jpg" alt="About Time"><p>About Time</p></a>
+                    <a href="#" class="movie-card"><img src="img/pastlives.jpg" alt="Past Lives"><p>Past Lives</p></a>
+                    <a href="#" class="movie-card"><img src="img/summer.jpg" alt="500 Days of Summer"><p>(500) Days of Summer</p></a>
+                    <a href="#" class="movie-card"><img src="img/mebfu.jpg" alt="Me Before You"><p>Me Before You</p></a>
+                    <a href="#" class="movie-card"><img src="img/prideprejustice.jpg" alt="Pride & Prejudice"><p>Pride & Prejudice</p></a>
+                    <a href="#" id="tc8" class="movie-card"><img src="img/beforesunrise.jpg" alt="Before Sunrise"><p>Before Sunrise</p></a>
+                </div>
+                <a href="#tc8" class="row-arrow row-next">></a>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h3 class="category-title">Anime</h3>
+            <div class="slider-container">
+                <a href="#an1" class="row-arrow row-prev"><</a>
+                <div class="movie-row">
+                    <a href="#" id="an1" class="movie-card"><img src="img/opred.jpg" alt="One Piece Red"><p>One Piece Red</p></a>
+                    <a href="#" class="movie-card"><img src="img/spiritedaway.jpg" alt="Spirited Away"><p>Spirited Away</p></a>
+                    <a href="#" class="movie-card"><img src="img/at.jpg" alt="Attack on Titan"><p>Attack on Titan</p></a>
+                    <a href="#" class="movie-card"><img src="img/demonslayerinfcastle.jpg" alt="Demon Slayer"><p>Demon Slayer Infinite castle</p></a>
+                    <a href="#" class="movie-card"><img src="img/suzume.jpg" alt="Suzume"><p>Suzume no Tojimari</p></a>
+                    <a href="#" class="movie-card"><img src="img/jjk.jpg" alt="Jujutsu Kaisen 0"><p>Jujutsu Kaisen 0</p></a>
+                </div>
+                <a href="#an8" class="row-arrow row-next">></a>
+            </div>
+        </section>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const logoutBtn = document.querySelector(".logout-btn");
+            if (!logoutBtn) return;
+
+            logoutBtn.addEventListener("click", () => {
+                localStorage.removeItem("movie_app_current_user");
+                localStorage.removeItem("token");
+                sessionStorage.clear();
+
+                alert("Bạn đã đăng xuất!");
+                window.location.href = "login.html"; 
+            });
+        });
+    </script>
+</body>
+</html>

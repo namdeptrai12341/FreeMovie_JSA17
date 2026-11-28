@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about Me</title>
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+    <div class="navbar">
+        <ul class="nav">
+            <li class="navli"><img src="img/smile.png" alt="netflix fake" class="navimg"></li>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+            <div class="nav-menu">
+                <li class="navli"><a href="index.html" class="navbtn">Trang chủ</a></li>
+                <li class="navli"><a href="form.html" class="navbtn">Đánh giá</a></li>
+                <li class="navli"><a href="#" class="navbtn">About me</a></li>
+                <li class="navli nav-search-container">
+                    <input type="text" placeholder="Tìm kiếm..." class="nav-search-input">
+                    <button type="button" class="nav-search-btn">
+                        <img src="img/search.png" class="searchimg" alt="search">
+                    </button>
+                </li>
+                <li class="navli">
+                    <button type="button" class="logout-btn" onclick="alert('Bạn đã đăng xuất!')">Đăng xuất</button>
+                </li>
+            </div>
+        </ul>
+    </div>
+
+    <div class="aboutme">
+        <h4 class="aboutme-title">About Me</h4>
+        <p class="aboutme-text">Xin chào các bạn, cảm ơn các bạn đã đến với trang web xem phim miễn phí của tôi. Tôi rất yêu quý các bạn nên các bạn hãy đánh giá trang web 5 sao nhé!!</p>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const logoutBtn = document.querySelector(".logout-btn");
+            if (!logoutBtn) return;
+
+            logoutBtn.addEventListener("click", () => {
+                localStorage.removeItem("movie_app_current_user");
+                localStorage.removeItem("token");
+                sessionStorage.clear();
+
+                alert("Bạn đã đăng xuất!");
+                window.location.href = "login.html"; 
+            });
+        });
+    </script>
+</body>
+</html>

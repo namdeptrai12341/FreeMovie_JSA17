@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+    <div class="navbar">
+        <ul class="nav">
+            <li class="navli"><img src="img/smile.png" alt="netflix fake" class="navimg"></li>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+            <div class="nav-menu">
+                <li class="navli"><a href="index.html" class="navbtn">Trang chủ</a></li>
+                <li class="navli"><a href="#" class="navbtn">Đánh giá</a></li>
+                <li class="navli"><a href="aboutme.html" class="navbtn">About me</a></li>
+                <li class="navli nav-search-container">
+                    <input type="text" placeholder="Tìm kiếm..." class="nav-search-input">
+                    <button type="button" class="nav-search-btn">
+                        <img src="img/search.png" class="searchimg" alt="search">
+                    </button>
+                </li>
+                <li class="navli">
+                    <button type="button" class="logout-btn" onclick="alert('Bạn đã đăng xuất!')">Đăng xuất</button>
+                </li>
+            </div>
+        </ul>
+    </div>
+
+    <div class="rating">
+        <form action="#" method="post" class="rating-form">
+            <h3>Đánh giá dịch vụ</h3>
+            
+            <div class="form-group">
+                <label for="rating-score">Mức độ hài lòng (1-5):</label>
+                <select id="rating-score" name="rating" class="rating-select" required>
+                    <option value="" disabled selected>Chọn mức độ...</option>
+                    <option value="5">5 - Rất hài lòng ⭐⭐⭐⭐⭐</option>
+                    <option value="4">4 - Hài lòng ⭐⭐⭐⭐</option>
+                    <option value="3">3 - Bìnht thường ⭐⭐⭐</option>
+                    <option value="2">2 - Tệ ⭐⭐</option>
+                    <option value="1">1 - Rất tệ ⭐</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Ý kiến đóng góp:</label>
+                <textarea id="comments" name="comments" rows="4" placeholder="Nhập cảm nhận của bạn về trang web..." class="rating-textarea"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Gửi đánh giá</button>
+        </form>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const logoutBtn = document.querySelector(".logout-btn");
+            if (!logoutBtn) return;
+
+            logoutBtn.addEventListener("click", () => {
+                localStorage.removeItem("movie_app_current_user");
+                localStorage.removeItem("token");
+                sessionStorage.clear();
+
+                alert("Bạn đã đăng xuất!");
+                window.location.href = "login.html"; 
+            });
+        });
+    </script>
+</body>
+</html>

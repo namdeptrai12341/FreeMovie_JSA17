@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <form action="#" method="post" class="auth-form">
+            <h3>Đăng ký tài khoản</h3>
+
+            <div class="form-group">
+                <label for="reg-name">Tên hiển thị</label>
+                <input type="text" id="reg-name" name="fullname" class="auth-input" placeholder="Nhập tên của bạn..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" name="email" class="auth-input" placeholder="Nhập địa chỉ email..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-password">Mật khẩu</label>
+                <input type="password" id="reg-password" name="password" class="auth-input" placeholder="Tạo mật khẩu (tối thiểu 6 ký tự)..." minlength="6" required>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-confirm">Xác nhận mật khẩu</label>
+                <input type="password" id="reg-confirm" name="confirm_password" class="auth-input" placeholder="Nhập lại mật khẩu..." minlength="6" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Tạo tài khoản</button>
+
+            <p class="auth-switch">
+                Đã có tài khoản? <a href="login.html" class="auth-link">Đăng nhập</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>
