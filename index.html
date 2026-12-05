@@ -17,6 +17,169 @@
     </style>
 </head>
 <body>
+    <button type="button" class="movie-chat-fab" id="movieChatToggle" aria-label="Mở trợ lý phim">🎬</button>
+
+    <div class="movie-chat-window" id="movieChatWindow" role="dialog" aria-label="Chatbot gợi ý phim">
+        <div class="movie-chat-header">
+            <div>
+                <div class="movie-chat-title">CineBot — Trợ lý xem phim</div>
+                <div class="movie-chat-sub">Gợi ý phim hot, thể loại &amp; tư vấn xem phim</div>
+            </div>
+            <button type="button" class="movie-chat-close" id="movieChatCloseBtn" title="Đóng">✕</button>
+        </div>
+
+        <div class="movie-chat-quick">
+            <button type="button" class="movie-quick-chip" data-prompt="Gợi ý cho tôi phim hot đáng xem nhất">🔥 Phim hot</button>
+            <button type="button" class="movie-quick-chip" data-prompt="Gợi ý phim hành động và bom tấn">💥 Hành động</button>
+            <button type="button" class="movie-quick-chip" data-prompt="Gợi ý phim tình cảm hay">❤️ Tình cảm</button>
+            <button type="button" class="movie-quick-chip" data-prompt="Gợi ý anime hay">⛩️ Anime</button>
+        </div>
+
+        <div class="movie-chat-messages" id="movieChatMessages"></div>
+
+        <form class="movie-chat-input-area" id="movieChatForm">
+            <input type="text" class="movie-chat-input" id="movieChatInput" placeholder="Hỏi gợi ý phim hot, thể loại, tên phim..." autocomplete="off" required>
+            <button type="submit" class="movie-chat-send">Gửi</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toggleBtn = document.getElementById("movieChatToggle");
+            const chatWindow = document.getElementById("movieChatWindow");
+            const closeBtn = document.getElementById("movieChatCloseBtn");
+            const chatForm = document.getElementById("movieChatForm");
+            const chatInput = document.getElementById("movieChatInput");
+            const messagesEl = document.getElementById("movieChatMessages");
+            const quickChips = document.querySelectorAll(".movie-quick-chip");
+
+            const pageMovies = Array.from(document.querySelectorAll(".movie-card p"))
+                .map((el) => el.textContent.trim())
+                .filter(Boolean);
+
+            const movieNotes = {
+                "Avengers: Endgame": "Siêu anh hùng, cao trào cảm xúc, cái kết chặng dài của MCU.",
+                "Avatar: The Way of Water": "Phiêu lưu giả tưởng, thế giới đại dương và hình ảnh mãn nhãn.",
+                "Oppenheimer": "Tiểu sử – tâm lý – lịch sử, kịch tính, thiên tài điện ảnh của Christopher Nolan.",
+                "Dune: Part Two": "Khoa học viễn tưởng sử thi, hành động hoành tráng, nhạc phim đỉnh.",
+                "Interstellar": "Khoa học viễn tưởng du hành vũ trụ, xúc động về tình cha con.",
+                "John Wick: Chapter 4": "Hành động đấu súng – võ thuật cực chất, nhịp độ nhanh.",
+                "Mad Max: Fury Road": "Hành động sinh tồn, rượt đuổi liên tục không ngừng nghỉ.",
+                "Top Gun: Maverick": "Hành động bay lượn, kịch tính và truyền cảm hứng.",
+                "La La Land": "Tình cảm – âm nhạc, lãng mạn, đẹp cả phần nhìn lẫn phần nghe.",
+                "About Time": "Tình cảm – gia đình nhẹ nhàng, ấm áp, xem xong dễ thấy yêu đời hơn.",
+                "Past Lives": "Tình cảm sâu lắng, tinh tế về ký ức và duyên nợ.",
+                "Spirited Away": "Anime kinh điển, thế giới kỳ ảo đầy mê hoặc.",
+                "Suzume no Tojimari": "Anime phiêu lưu – giả tưởng, hình ảnh đẹp, nhạc phim hay.",
+                "Jujutsu Kaisen 0": "Anime hành động – phép thuật, đánh đấm mãn nhãn.",
+                "Demon Slayer Infinite castle": "Anime hành động – giả tưởng, kỳ vọng cao về kỹ xảo chiến đấu."
+            };
+
+            function appendMessage(role, text) {
+                const div = document.createElement("div");
+                div.className = `chat-msg ${role}`;
+                div.textContent = text;
+                messagesEl.appendChild(div);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+            }
+
+            function getMovieReply(rawText) {
+                const q = rawText.toLowerCase().trim();
+
+                const matchedMovie = pageMovies.find((title) => q.includes(title.toLowerCase()));
+                if (matchedMovie) {
+                    const note = movieNotes[matchedMovie] || "Một lựa chọn rất đáng để bạn thêm vào danh sách xem hôm nay.";
+                    return `Về **${matchedMovie}**:\n• ${note}\n\nBạn muốn mình gợi ý thêm phim tương tự kiểu này không?`;
+                }
+
+                if (/^(hi|hello|chào|xin chào|hey)\b/.test(q)) {
+                    return "Chào bạn! Mình là CineBot 🎬\nHôm nay bạn muốn xem **phim hot**, **bom tấn**, **hành động**, **tình cảm** hay **anime**?";
+                }
+
+                if (q.includes("hot") || q.includes("hay") || q.includes("nổi bật") || q.includes("gợi ý") || q.includes("đề xuất")) {
+                    if (q.includes("hành động") || q.includes("bom tấn") || q.includes("chiến đấu") || q.includes("kịch tính")) {
+                        return "Top **Hành động & Bom tấn** đáng xem:\n• **Dune: Part Two** – Sử thi viễn tưởng hoành tráng\n• **John Wick: Chapter 4** – Hành động mãn nhãn\n• **Top Gun: Maverick** – Kịch tính, dồn dập\n• **Mad Max: Fury Road** – Rượt đuổi đỉnh cao";
+                    }
+                    if (q.includes("tình cảm") || q.includes("lãng mạn") || q.includes("buồn") || q.includes("chữa lành")) {
+                        return "Top **Tình cảm & Chữa lành** nên xem:\n• **About Time** – Ấm áp, sâu lắng\n• **Past Lives** – Nhẹ nhàng, nhiều dư âm\n• **La La Land** – Lãng mạn, giàu cảm xúc\n• **Me Before You** – Cảm động";
+                    }
+                    if (q.includes("anime") || q.includes("hoạt hình")) {
+                        return "Top **Anime** nổi bật:\n• **Spirited Away** – Kinh điển khó quên\n• **Suzume no Tojimari** – Phiêu lưu, hình ảnh đẹp\n• **Jujutsu Kaisen 0** – Hành động mãn nhãn\n• **Demon Slayer Infinite castle** – Rất đáng hóng";
+                    }
+
+                    const hotList = [
+                        "Dune: Part Two",
+                        "Oppenheimer",
+                        "John Wick: Chapter 4",
+                        "Avengers: Endgame",
+                        "Suzume no Tojimari"
+                    ].filter((m) => pageMovies.includes(m) || true);
+
+                    return (
+                        "Các **phim hot** đang rất được quan tâm:\n" +
+                        hotList
+                            .map((m) => `• **${m}** – ${movieNotes[m] || "Đáng xem"}`)
+                            .join("\n") +
+                        "\n\nBạn thích thể loại nào nhất (hành động, tình cảm, anime, viễn tưởng) để mình lọc tiếp?"
+                    );
+                }
+
+                if (q.includes("hành động") || q.includes("bom tấn")) {
+                    return "Gợi ý **Phim Bom Tấn & Hành Động**:\n• **Avengers: Endgame**\n• **Avatar: The Way of Water**\n• **Dune: Part Two**\n• **John Wick: Chapter 4**\n• **Top Gun: Maverick**";
+                }
+                if (q.includes("tình cảm")) {
+                    return "Gợi ý **Phim Tình Cảm**:\n• **La La Land**\n• **The Notebook**\n• **About Time**\n• **Past Lives**\n• **Me Before You**";
+                }
+                if (q.includes("anime")) {
+                    return "Gợi ý **Anime**:\n• **One Piece Red**\n• **Spirited Away**\n• **Attack on Titan**\n• **Suzume no Tojimari**\n• **Jujutsu Kaisen 0**";
+                }
+
+                return (
+                    "Mình có thể gợi ý **phim hot**, lọc phim theo **bom tấn / hành động / tình cảm / anime**, hoặc nhận xét nhanh một bộ phim.\n\n" +
+                    (pageMovies.length
+                        ? `Trên trang hiện có các phim như: ${pageMovies.slice(0, 6).join(", ")}... Bạn muốn xem phim nào?`
+                        : "Bạn đang muốn tìm phim theo gu nào?")
+                );
+            }
+
+            function sendUserMessage(text) {
+                const clean = text.trim();
+                if (!clean) return;
+                appendMessage("user", clean);
+                chatInput.value = "";
+
+                setTimeout(() => {
+                    appendMessage("bot", getMovieReply(clean));
+                }, 220);
+            }
+
+            toggleBtn.addEventListener("click", () => {
+                chatWindow.classList.toggle("open");
+                if (chatWindow.classList.contains("open") && messagesEl.children.length === 0) {
+                    appendMessage(
+                        "bot",
+                        "Chào bạn! Mình là CineBot 🎬\nHỏi mình **phim hot**, **phim hành động**, **phim tình cảm** hay **anime** đều được nhé!"
+                    );
+                }
+            });
+
+            closeBtn.addEventListener("click", () => {
+                chatWindow.classList.remove("open");
+            });
+
+            quickChips.forEach((chip) => {
+                chip.addEventListener("click", () => {
+                    chatWindow.classList.add("open");
+                    sendUserMessage(chip.dataset.prompt);
+                });
+            });
+
+            chatForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                sendUserMessage(chatInput.value);
+            });
+        });
+    </script>
     <div class="navbar">
         <ul class="nav">
             <li class="navli"><img src="img/smile.png" alt="netflix fake" class="navimg"></li>
@@ -32,7 +195,7 @@
                         <img src="img/search.png" class="searchimg" alt="search">
                     </button>
                 </li>
-                <li class="navli">
+                <li class="navli">  
                     <button type="button" class="logout-btn" onclick="alert('Bạn đã đăng xuất!')">Đăng xuất</button>
                 </li>
             </div>
