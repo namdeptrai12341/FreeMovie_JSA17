@@ -22,7 +22,7 @@
     <div class="movie-chat-window" id="movieChatWindow" role="dialog" aria-label="Chatbot gợi ý phim">
         <div class="movie-chat-header">
             <div>
-                <div class="movie-chat-title">CineBot — Trợ lý xem phim</div>
+                <div class="movie-chat-title">Trợ lý xem phim</div>
                 <div class="movie-chat-sub">Gợi ý phim hot, thể loại &amp; tư vấn xem phim</div>
             </div>
             <button type="button" class="movie-chat-close" id="movieChatCloseBtn" title="Đóng">✕</button>
@@ -93,7 +93,7 @@
                 }
 
                 if (/^(hi|hello|chào|xin chào|hey)\b/.test(q)) {
-                    return "Chào bạn! Mình là CineBot 🎬\nHôm nay bạn muốn xem **phim hot**, **bom tấn**, **hành động**, **tình cảm** hay **anime**?";
+                    return "Chào bạn! Mình là trợ lý vui vẻ của bạn 😁😁\nHôm nay bạn muốn xem **phim hot**, **bom tấn**, **hành động**, **tình cảm** hay **anime**?";
                 }
 
                 if (q.includes("hot") || q.includes("hay") || q.includes("nổi bật") || q.includes("gợi ý") || q.includes("đề xuất")) {
@@ -158,7 +158,7 @@
                 if (chatWindow.classList.contains("open") && messagesEl.children.length === 0) {
                     appendMessage(
                         "bot",
-                        "Chào bạn! Mình là CineBot 🎬\nHỏi mình **phim hot**, **phim hành động**, **phim tình cảm** hay **anime** đều được nhé!"
+                        "Chào bạn! Mình là trợ lý của bạn \nCó vấn đề gì cứ hỏi nhé bạn yêu!"
                     );
                 }
             });

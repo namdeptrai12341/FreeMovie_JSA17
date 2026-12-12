@@ -17,6 +17,44 @@
     </style>
 </head>
 <body>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const registerForm = document.querySelector(".auth-form");
+            if (!registerForm) return;
+
+            registerForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const fullname = document.getElementById("reg-name").value.trim();
+                const email = document.getElementById("reg-email").value.trim().toLowerCase();
+                const password = document.getElementById("reg-password").value;
+                const confirmPassword = document.getElementById("reg-confirm").value;
+
+                if (password !== confirmPassword) {
+                    alert("Mật khẩu xác nhận không khớp!");
+                    return;
+                }
+
+                const users = JSON.parse(localStorage.getItem("movie_app_users") || "[]");
+
+                const isExisted = users.some((u) => u.email === email);
+                if (isExisted) {
+                    alert("Email này đã được đăng ký! Vui lòng dùng email khác hoặc đăng nhập.");
+                    return;
+                }
+
+                users.push({
+                    fullname,
+                    email,
+                    password
+                });
+
+                localStorage.setItem("movie_app_users", JSON.stringify(users));
+                alert("Đăng ký thành công! Chuyển sang trang đăng nhập...");
+                window.location.href = "login.html";
+            });
+        });
+    </script>
     <div class="auth-wrapper">
         <form action="#" method="post" class="auth-form">
             <h3>Đăng ký tài khoản</h3>

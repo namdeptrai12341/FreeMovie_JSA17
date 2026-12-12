@@ -17,6 +17,54 @@
     </style>
 </head>
 <body>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Nếu đã đăng nhập sẵn thì vào thẳng trang chủ
+            if (localStorage.getItem("movie_app_current_user") || sessionStorage.getItem("movie_app_current_user")) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            const loginForm = document.querySelector(".auth-form");
+            if (!loginForm) return;
+
+            loginForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const identifier = document.getElementById("login-email").value.trim().toLowerCase();
+                const password = document.getElementById("login-password").value;
+                const remember = loginForm.querySelector('input[name="remember"]').checked;
+
+                const users = JSON.parse(localStorage.getItem("movie_app_users") || "[]");
+
+                // Cho phép đăng nhập bằng email hoặc tên hiển thị
+                const matchedUser = users.find(
+                    (u) =>
+                        (u.email.toLowerCase() === identifier || u.fullname.toLowerCase() === identifier) &&
+                        u.password === password
+                );
+
+                if (!matchedUser) {
+                    alert("Sai email/tên đăng nhập hoặc mật khẩu!");
+                    return;
+                }
+
+                const sessionData = JSON.stringify({
+                    fullname: matchedUser.fullname,
+                    email: matchedUser.email
+                });
+
+                if (remember) {
+                    localStorage.setItem("movie_app_current_user", sessionData);
+                } else {
+                    sessionStorage.setItem("movie_app_current_user", sessionData);
+                }
+
+                alert(`Chào mừng ${matchedUser.fullname} quay trở lại!`);
+                window.location.href = "index.html";
+            });
+        });
+    </script>
     <div class="auth-wrapper">
         <form action="#" method="post" class="auth-form">
             <h3>Đăng nhập</h3>
